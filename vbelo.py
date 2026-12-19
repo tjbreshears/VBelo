@@ -92,6 +92,7 @@ def eloRating(game,K,t,current_season):
             for i in range(len(teams)):
                 if teams[i]['short_name'] == 'Menlo' or \
                 teams[i]['short_name'] == 'Barry' or \
+                teams[i]['short_name'] == 'Merced' or \
                 teams[i]['short_name'] == 'Catawba' or \
                 teams[i]['short_name'] == 'LMO' or \
                 teams[i]['short_name'] == 'Roosevelt' or \
@@ -377,6 +378,7 @@ def top25(teams):
     plt.show()
 
 
+print("Version 2...")
 season(config.k, config.travel, config.first_year)
 season_stats(config.current_year)
 top25(teams)

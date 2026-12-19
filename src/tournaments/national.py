@@ -4,7 +4,7 @@ import math
 import geopy.distance as gp
 import time
 
-import config
+# import config
 
 teams = []
 with open("../../outputs/teams_output.csv", 'r') as data:
@@ -194,7 +194,7 @@ def post_season(K, t):
 def national(sims):
     start_time = time.time()
     for i in range(sims):
-        post_season(config.k, config.travel)
+        post_season(60, -5)
 
 # formatting for printing (the hard way)
     seed1_win_p = "{:.2%}".format(seed1_win/sims)
@@ -237,4 +237,4 @@ def national(sims):
     print("\n\n--- %s seconds ---" % (time.time() - start_time))
 
 
-national(50000)
+# national(50000)
