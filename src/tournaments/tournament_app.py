@@ -1,15 +1,15 @@
 import os
 import sys
 import time
-import national
-import bwc
-import cc
-import eiva
-import iva
-import miva
-import mpsf
-import nec
-import siac
+
+import four_teams_host
+import four_teams_seed
+import six_teams_host
+import six_teams_hybrid
+import eight_teams_seed
+import nine_teams_host
+import nine_teams_host_uneven
+
 
 simulations = 50000
 
@@ -24,7 +24,8 @@ menu_options = {
     8: 'MPSF',
     9: 'NEC',
     10: 'SIAC',
-    11: 'Exit',
+    11: 'ECC',
+    12: 'Exit',
 }
 
 
@@ -41,95 +42,115 @@ def print_menu():
 
 def option1():
     print('\n')
-    national.national(simulations)
+    nine_teams_host.nine_teams_host(simulations,"National")
     print('\n')
-    bwc.bwc(simulations)
+    six_teams_host.six_teams_host(simulations,"BWC")
     print('\n')
-    cc.cc(simulations)
+    six_teams_hybrid.six_teams_hybrid(simulations,"CC")
     print('\n')
-    eiva.eiva(simulations)
+    six_teams_host.six_teams_host(simulations,"EIVA")
     print('\n')
-    iva.iva(simulations)
+    nine_teams_host.nine_teams_host(simulations,"IVA")
     print('\n')
-    miva.miva(simulations)
+    eight_teams_seed.eight_teams_seed(simulations,"MIVA")
     print('\n')
-    mpsf.mpsf(simulations)
+    nine_teams_host_uneven.nine_teams_host_uneven(simulations,"MPSF")
     print('\n')
-    nec.nec(simulations)
+    four_teams_seed.four_teams_seed(simulations,"NEC")
     print('\n')
-    siac.siac(simulations)
+    six_teams_host.six_teams_host(simulations,"SIAC")
+    print('\n')
+    four_teams_host.four_teams_host(simulations, "ECC")
     print('\n')
     os.system('pause')
     clear()
 
 
+# National Tournament
 def option2():
     print('\n')
-    national.national(simulations)
+    nine_teams_host.nine_teams_host(simulations,"National")
     print('\n')
     os.system('pause')
     clear()
 
 
+#Big West
 def option3():
     print('\n')
-    bwc.bwc(simulations)
+    six_teams_host.six_teams_host(simulations,"BWC")
     print('\n')
     os.system('pause')
     clear()
 
 
+# Conference Carolinas
 def option4():
     print('\n')
-    cc.cc(simulations)
+    six_teams_hybrid.six_teams_hybrid(simulations,"CC")
     print('\n')
     os.system('pause')
     clear()
 
 
+# EIVA
 def option5():
     print('\n')
-    eiva.eiva(simulations)
+    six_teams_host.six_teams_host(simulations,"EIVA")
     print('\n')
     os.system('pause')
     clear()
 
 
+# IVA
 def option6():
     print('\n')
-    iva.iva(simulations)
+    nine_teams_host.nine_teams_host(simulations,"IVA")
     print('\n')
     os.system('pause')
     clear()
 
 
+#MIVA
 def option7():
     print('\n')
-    miva.miva(simulations)
+    eight_teams_seed.eight_teams_seed(simulations,"MIVA")
     print('\n')
     os.system('pause')
     clear()
 
 
+#MPSF
 def option8():
     print('\n')
-    mpsf.mpsf(simulations)
+    nine_teams_host_uneven.nine_teams_host_uneven(simulations,"MPSF")
     print('\n')
     os.system('pause')
     clear()
 
 
+# NEC
 def option9():
     print('\n')
-    nec.nec(simulations)
+    four_teams_seed.four_teams_seed(simulations,"NEC")
     print('\n')
     os.system('pause')
     clear()
 
 
+# SIAC
 def option10():
     print('\n')
-    siac.siac(simulations)
+    six_teams_host.six_teams_host(simulations,"SIAC")
+    print('\n')
+    os.system('pause')
+    clear()
+
+
+# ECC
+def option11():
+    print('\n')
+    four_teams_host.four_teams_host(simulations,"ECC")
     print('\n')
     os.system('pause')
     clear()
@@ -166,9 +187,11 @@ if __name__ == '__main__':
         elif option == 10:
             option10()
         elif option == 11:
+            option11()
+        elif option == 12:
             print('\n\nGoodbye!')
             time.sleep(3)
             sys.exit()
         else:
             clear()
-            print('Invalid option. Please enter a number between 1 and 9.\n\n')
+            print('Invalid option. Please enter a number between 1 and 12.\n\n')

@@ -272,14 +272,16 @@ def rpi(year):
             else:
                 oowp = 0
             total = (wp * 0.25) + (owp * 0.50) + (oowp * 0.25)
-            entry = {'team': focus_name, 'wp': wp, 'owp': owp, 'oowp': oowp, 'rpi': total}
+            entry = {'Team': focus_name, 'WP': wp, 'OWP': owp, 'OOWP': oowp, 'RPI': total}
             rpi_list.append(entry)
 
-    field_names = ['team', 'wp', 'owp', 'oowp', 'rpi']
+    rpi_list_sorted = sorted(rpi_list, key=lambda d: d['RPI'], reverse=True)
+
+    field_names = ['Team', 'WP', 'OWP', 'OOWP', 'RPI']
     with open(f'outputs/rpi_{year}.csv', 'w', newline='') as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=field_names)
         writer.writeheader()
-        writer.writerows(rpi_list)
+        writer.writerows(rpi_list_sorted)
 
 
 if __name__ == '__main__':

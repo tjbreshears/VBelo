@@ -1,7 +1,5 @@
 # VBelo - NCAA Men's Volleyball Elo
 
-*New for 2023: player retention calculation*
-
 ## Current Rankings
 ![Up to date top 25 list](/outputs/elo_top_25.jpg)
 

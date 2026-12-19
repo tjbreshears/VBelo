@@ -16,7 +16,7 @@ with open("../../inputs/Tournaments/Tournaments - CC.csv", 'r') as data:
     for line in csv.DictReader(data):
         games.append(line)
 
-# 8 team modified playoff bracket
+# 6 teams, higher seed for quarters, 1 location for semi and finals
 # teams by seeds
 seed1 = games[3]['t1']
 seed2 = games[2]['t1']
@@ -24,6 +24,27 @@ seed3 = games[0]['t1']
 seed4 = games[1]['t1']
 seed5 = games[1]['t2']
 seed6 = games[0]['t2']
+
+# long team name and VBelo rating for graphic
+for i in range(len(teams)):
+    if teams[i]['short_name'] == seed1:
+        seed1_name = teams[i]['full_name']
+        seed1_elo = teams[i]['elo']
+    if teams[i]['short_name'] == seed2:
+        seed2_name = teams[i]['full_name']
+        seed2_elo = teams[i]['elo']
+    if teams[i]['short_name'] == seed3:
+        seed3_name = teams[i]['full_name']
+        seed3_elo = teams[i]['elo']
+    if teams[i]['short_name'] == seed4:
+        seed4_name = teams[i]['full_name']
+        seed4_elo = teams[i]['elo']
+    if teams[i]['short_name'] == seed5:
+        seed5_name = teams[i]['full_name']
+        seed5_elo = teams[i]['elo']
+    if teams[i]['short_name'] == seed6:
+        seed6_name = teams[i]['full_name']
+        seed6_elo = teams[i]['elo']
 
 # winning
 seed1_win, seed2_win, seed3_win, seed4_win, seed5_win, seed6_win = 0, 0, 0, 0, 0, 0
@@ -187,12 +208,14 @@ def cc(sims):
     seed6_semis_p = "{:.2%}".format(seed6_semis/sims)
 
     print("Conference Carolinas Tournament Projections")
-    print(f"{seed1} (1): 100%, {seed1_finals_p}, {seed1_win_p}")
-    print(f"{seed2} (2): 100%, {seed2_finals_p}, {seed2_win_p}")
-    print(f"{seed3} (3): {seed3_semis_p}, {seed3_finals_p}, {seed3_win_p}")
-    print(f"{seed4} (4): {seed4_semis_p}, {seed4_finals_p}, {seed4_win_p}")
-    print(f"{seed5} (5): {seed5_semis_p}, {seed5_finals_p}, {seed5_win_p}")
-    print(f"{seed6} (6): {seed6_semis_p}, {seed6_finals_p}, {seed6_win_p}")
+
+    print("Seed,Team,VBelo Rating,Reach Semis,Reach Finals,Champions")
+    print(f"1,{seed1_name},{seed1_elo},100%,{seed1_finals_p},{seed1_win_p}")
+    print(f"2,{seed2_name},{seed2_elo},100%,{seed2_finals_p},{seed2_win_p}")
+    print(f"3,{seed3_name},{seed3_elo},{seed3_semis_p},{seed3_finals_p},{seed3_win_p}")
+    print(f"4,{seed4_name},{seed4_elo},{seed4_semis_p},{seed4_finals_p},{seed4_win_p}")
+    print(f"5,{seed5_name},{seed5_elo},{seed5_semis_p},{seed5_finals_p},{seed5_win_p}")
+    print(f"6,{seed6_name},{seed6_elo},{seed6_semis_p},{seed6_finals_p},{seed6_win_p}")
 
     print("\n\n--- %s seconds ---" % (time.time() - start_time))
 

@@ -17,7 +17,21 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\inputs\Tournaments\Tournaments - ECC.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\inputs\Tournaments\Tournaments - EIVA.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\inputs\Tournaments\Tournaments - IVA.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />
